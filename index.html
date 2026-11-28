@@ -1,337 +1,705 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-Hans">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>群友的小豆邀请码站</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>小豆邀请码抓码站</title>
+<script id="hatch-space-target">
+    (() => {
+      const params = new URLSearchParams(location.hash.slice(1));
+      const root = document.documentElement;
+      if (params.get("hatch_target") === "tv") root.dataset.hatchTarget = "tv";
+      const widget = params.get("hatch_view") === "widget";
+      root.dataset.hatchView = widget ? "widget" : "app";
+      if (widget) {
+        root.dataset.hatchWidget = params.get("hatch_widget") || "default";
+        root.dataset.hatchInstance = params.get("hatch_instance") || "";
+        const sizes = ["small", "medium", "large", "watch", "watch_round"];
+        root.dataset.hatchSize = sizes.includes(params.get("hatch_size")) ? params.get("hatch_size") : "small";
+        const style = document.createElement("style");
+        style.textContent = 'html[data-hatch-view="widget"], html[data-hatch-view="widget"] body { background: transparent; }';
+        document.head.prepend(style);
+      }
+    })();
+  </script>
 <style>
-:root{color-scheme:light;--ink:#26233c;--muted:#5e5a71;--violet:#5342aa;--deep:#32246f;--line:#e0dbec;--soft:#f0ecfc;--white:#fff}
-*{box-sizing:border-box}
-body{margin:0;background:#f8f7fb;color:var(--ink);font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
-main,nav{width:min(1080px,calc(100% - 48px));margin:auto}
-header{border-bottom:1px solid var(--line);background:var(--white)}
-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0}
-.brand{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:750}
-.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--deep);color:white}
-.badge{display:inline-block;border-radius:999px;background:var(--soft);color:var(--deep);padding:4px 10px;font-size:13px;white-space:nowrap}
-.hero{display:grid;grid-template-columns:1.15fr 1fr;margin:32px 0 16px;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:#eee9fc}
-.intro,.featured{padding:clamp(22px,4vw,42px)}
-h1,h2,p{margin:0}
-h1{font-size:clamp(28px,4vw,46px);line-height:1.17;margin:0 0 13px}
-.intro p{max-width:390px;color:#4d4666}
-.featured{background:var(--deep);color:white;display:grid;align-content:center;justify-items:start;gap:8px}
-.featured h2{font-size:15px;color:#e6dcff;font-weight:600}
-.featured strong{font:700 clamp(26px,5vw,48px)/1.2 ui-monospace,monospace;letter-spacing:.06em;overflow-wrap:anywhere}
-.featured p{color:#e6dcff;font-size:13px}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:5px}
-button,input,select{font:inherit}
-button{cursor:pointer;border:1px solid transparent;border-radius:10px;padding:8px 13px;background:var(--violet);color:white;font-size:14px;font-weight:650}
-button:disabled{opacity:.55;cursor:default}
-button.secondary{background:white;color:var(--deep);border-color:var(--line)}
-.featured button.secondary{background:transparent;color:white;border-color:#aa9cd7}
-.featured button.primary{background:#f3eeff;color:var(--deep)}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #8867e4;outline-offset:3px}
-.rule{display:flex;align-items:baseline;gap:9px 14px;flex-wrap:wrap;padding:14px 19px;border:1px solid #e4d8aa;border-radius:14px;background:#fff8dd;color:#5b4117}
-.rule p{font-size:14px}
-.join{display:flex;gap:24px;align-items:center;justify-content:space-between;margin-top:30px;padding:clamp(22px,4vw,32px);background:white;border:1px solid var(--line);border-radius:24px}
-.join h2{margin-bottom:8px}
-.join p{color:#4d4666;max-width:430px}
-.join img{width:200px;height:auto;border-radius:14px;flex:none}
-.board{margin-top:30px}
-.toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
-h2{font-size:23px}
-.small{font-size:13px;color:var(--muted)}
-.toolbar label{display:inline-flex;align-items:center;gap:5px;font-size:14px}
-.filters{display:grid;grid-template-columns:minmax(150px,1fr) minmax(135px,auto);gap:9px;margin-bottom:12px}
-.filters input,.filters select{min-width:0;color:var(--ink);background:white;border:1px solid var(--line);border-radius:10px;padding:9px 11px}
-#list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.card{min-width:0;background:white;border:1px solid var(--line);border-radius:15px;padding:15px}
-.card-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px 9px}
-.card strong{font:700 21px/1.3 ui-monospace,monospace;overflow-wrap:anywhere;letter-spacing:.04em}
-.card .small{margin-top:8px;overflow-wrap:anywhere}
-.card a,footer a{color:var(--deep);text-underline-offset:3px}
-.card-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-.empty{grid-column:1/-1;padding:24px;background:white;border:1px solid var(--line);border-radius:14px;color:var(--muted)}
-footer{border-top:1px solid var(--line);padding:18px 0 24px;margin-top:25px;font-size:13px;color:var(--muted)}
-#message:empty{display:none}
-#message{position:fixed;right:14px;bottom:14px;max-width:calc(100% - 28px);border-radius:10px;background:var(--deep);color:white;padding:10px 13px;box-shadow:0 5px 18px #22174636}
-@media(max-width:790px){#list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:565px){main,nav{width:calc(100% - 28px)}.hero{grid-template-columns:1fr;margin-top:18px;border-radius:18px}#list{grid-template-columns:1fr}.join{flex-direction:column;align-items:flex-start}.join img{width:min(220px,100%)}}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+  :root{
+    --bg:#edf1ec; --paper:#ffffff; --paper2:#f3f6f1; --ink:#17211a; --muted:#5f6d62; --line:#dde5dc;
+    --accent:#0e6b34; --accent-strong:#0a4d26; --accent-ink:#fff; --ok:#0e6b34; --ok-bg:#dcf2e2; --warn:#8a5a00; --warn-bg:#fdf0cd;
+    --bad:#a61e1e; --bad-bg:#fde3e3; --fresh:#16a34a; --lime:#86efac;
+    --hero:#0c2b1a; --hero-ink:#f2fbf4; --hero-muted:#a9c8b2;
+    --shadow:0 1px 2px rgba(18,38,24,.05),0 10px 30px rgba(18,38,24,.06);
+    --shadow-lg:0 18px 44px rgba(9,42,22,.22);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#0e130f;--paper:#1a211b;--paper2:#232d24;--ink:#eef5ee;--muted:#a7b5a8;--line:#334036;--accent:#4ade80;--accent-strong:#86efac;--accent-ink:#0b1a10;--ok:#7ee2a3;--ok-bg:#173826;--warn:#efc36b;--warn-bg:#3a2d12;--bad:#f0a0a0;--bad-bg:#3a1a1a;--fresh:#4ade80;--hero:#081c10;--hero-ink:#f2fbf4;--hero-muted:#9dbfa7;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.25);--shadow-lg:0 18px 44px rgba(0,0,0,.5)}
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI","PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-underline-offset:2px}
+  a:hover{text-decoration-thickness:2px}
+  main{max-width:1060px;margin:0 auto;padding:22px 16px 56px}
+  /* hero */
+  .hero{background:var(--hero);color:var(--hero-ink);border-radius:22px;padding:26px 24px 22px;position:relative;overflow:hidden;box-shadow:var(--shadow-lg)}
+  .hero::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-130px;top:-170px;background:rgba(134,239,172,.14)}
+  .hero::after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:90px;bottom:-105px;background:rgba(134,239,172,.08)}
+  .hero-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:relative;z-index:1;margin-bottom:12px}
+  .live-pill{display:inline-flex;align-items:center;gap:7px;background:rgba(134,239,172,.16);color:var(--lime);border:1px solid rgba(134,239,172,.35);border-radius:999px;padding:4px 11px;font-size:.8rem;font-weight:700}
+  .hero-note{font-size:.82rem;color:var(--hero-muted)}
+  h1{font-size:2.15rem;line-height:1.15;letter-spacing:-.03em;margin:0 0 10px;position:relative;z-index:1;font-weight:850}
+  h2{font-size:1.3rem;line-height:1.3;letter-spacing:-.015em;margin:40px 0 8px;font-weight:800;display:flex;align-items:center;gap:10px}
+  h2::before{content:"";width:22px;height:4px;border-radius:99px;background:var(--fresh);flex:none}
+  h3{margin:0 0 6px;font-size:1rem}
+  p{margin:0 0 10px}
+  .lede{color:var(--hero-muted);max-width:46rem;position:relative;z-index:1;font-size:.98rem;margin:0}
+  .lede strong{color:var(--hero-ink)}
+  /* meta stats */
+  .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:6px;margin:14px 0;box-shadow:var(--shadow);overflow:hidden}
+  .meta>div{padding:12px 14px;border-left:1px solid var(--line)}
+  .meta>div:first-child{border-left:0}
+  .meta dt{color:var(--muted);font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .meta dd{margin:3px 0 0;font-weight:800;font-size:.98rem;line-height:1.45}
+  .meta dd small{font-weight:500;color:var(--muted);font-size:.82rem;display:block}
+  @media (max-width:760px){.meta{grid-template-columns:1fr 1fr}.meta>div:nth-child(3){border-left:0}.meta>div{border-top:1px solid var(--line)}.meta>div:nth-child(-n+2){border-top:0}}
+  /* 顶部功能条：小字，不喧宾夺主 */
+  .topstrip{font-size:12px;line-height:1.5;text-align:center;color:#166534;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:999px;padding:5px 12px;margin:10px 0 0;font-weight:700;white-space:nowrap;overflow-x:auto}
+  .topstrip b{color:#ea580c}
+  /* spotlight */
+  .spotlight{background:var(--hero);color:var(--hero-ink);border-radius:20px;padding:22px;margin:14px 0;box-shadow:var(--shadow-lg);display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;position:relative;overflow:hidden}
+  .spotlight::before{content:"";position:absolute;inset:0;background:radial-gradient(420px 180px at 18% 0%,rgba(134,239,172,.18),transparent 65%);pointer-events:none}
+  .spotlight>*{position:relative;z-index:1}
+  .spotlight .label{font-size:.82rem;font-weight:800;color:var(--lime);display:flex;align-items:center;gap:8px;letter-spacing:.02em}
+  .dot{width:9px;height:9px;border-radius:50%;background:#4ade80;display:inline-block;animation:pulse 1.4s infinite;flex:none}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.45)}70%{box-shadow:0 0 0 9px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+  @media (prefers-reduced-motion: reduce){.dot{animation:none}html{scroll-behavior:auto}}
+  .bigcode{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:3rem;font-weight:900;letter-spacing:.07em;line-height:1.05;color:#fff;margin-top:6px}
+  .spot-meta{color:var(--hero-muted);font-size:.9rem;margin-top:6px}
+  .spot-actions{display:flex;flex-wrap:wrap;gap:9px}
+  .spotlight .btn{background:#fff;color:#0a3d20;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .spotlight .btn.quiet{background:transparent;color:#fff;border-color:rgba(255,255,255,.45);box-shadow:none}
+  /* buttons */
+  .btn{appearance:none;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;font:inherit;font-size:.9rem;font-weight:700;background:var(--accent);color:var(--accent-ink);min-height:42px;transition:transform .12s ease,box-shadow .12s ease,background .12s ease}
+  .btn:hover{box-shadow:0 6px 16px rgba(14,107,52,.22)}
+  .btn:active{transform:translateY(1px)}
+  .btn:focus-visible,.pillbtn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(22,163,74,.35);outline-offset:2px}
+  .btn.quiet{background:var(--paper);color:var(--ink);border:1px solid var(--line);font-weight:600;box-shadow:none}
+  .btn.big{font-size:.98rem;padding:11px 20px;min-height:48px}
+  .btn:disabled{opacity:.5;cursor:default}
+  /* alert */
+  #newAlert{display:none;background:var(--ok-bg);border:1.5px solid var(--fresh);color:var(--ink);border-radius:14px;padding:13px 16px;margin:12px 0;font-weight:600;box-shadow:var(--shadow)}
+  #newAlert.show{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+  /* controls — compact bar; advanced filters collapsed by default */
+  .controls{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:9px;box-shadow:var(--shadow);margin-top:10px}
+  .searchrow{display:flex;gap:7px;flex-wrap:nowrap;align-items:stretch}
+  .searchrow input[type="search"]{flex:1 1 auto;min-width:0;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper2);color:var(--ink);font:inherit;font-size:.92rem;min-height:40px}
+  .searchrow input[type="search"]::placeholder{color:var(--muted)}
+  .searchrow select{flex:0 1 auto;max-width:44%;padding:7px 8px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper2);color:var(--ink);font:inherit;font-size:.88rem;min-height:40px;font-weight:600}
+  .filter-toggle{flex:none;min-height:40px;padding:7px 13px;font-size:.88rem}
+  .filter-toggle .fcount{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:.72rem;font-weight:800;padding:0 5px;margin-left:2px}
+  .filter-toggle .fcount:empty{display:none}
+  #filterPanel{padding-top:9px}
+  .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+  .pills:first-child{margin-top:0}
+  .pills .group-label{font-size:.78rem;color:var(--muted);margin-right:2px;font-weight:800;min-width:2.2em}
+  .pillbtn{appearance:none;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:4px 10px;cursor:pointer;font:inherit;font-size:.82rem;min-height:30px;font-weight:550;transition:background .12s ease}
+  .pillbtn:hover{border-color:var(--fresh)}
+  .pillbtn[aria-pressed="true"]{background:var(--accent-strong);color:#fff;border-color:transparent;font-weight:800}
+  @media (prefers-color-scheme: dark){.pillbtn[aria-pressed="true"]{color:#0b1a10}}
+  .toggles{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);font-size:.86rem}
+  .toggles label{display:flex;align-items:center;gap:6px;min-height:30px;cursor:pointer;padding:2px;font-weight:550}
+  .toggles input{width:16px;height:16px;accent-color:var(--accent)}
+  @media (max-width:640px){.searchrow select{max-width:38%}.filter-toggle{padding:7px 10px}}
+  .hint{color:var(--muted);font-size:.88rem;line-height:1.6}
+  /* format check */
+  .checkbar{display:flex;gap:7px;flex-wrap:wrap;align-items:stretch;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:9px;box-shadow:var(--shadow);margin-top:10px}
+  .checkbar input{flex:1 1 180px;min-width:0;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper2);color:var(--ink);font:inherit;font-size:.95rem;min-height:40px;text-transform:uppercase;font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em}
+  .check-result{flex-basis:100%;font-size:.9rem;font-weight:650;display:none;padding:2px 4px 0;line-height:1.55}
+  .check-result.show{display:block}
+  .check-result.ok{color:var(--ok)}
+  .check-result.bad{color:var(--bad)}
+  .card.invalid{border-style:dashed}
+  .card.invalid code.code{color:var(--muted)}
+  .checkfail{color:var(--bad);font-weight:650}
+  /* list */
+  .list{display:grid;gap:10px;margin-top:12px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr auto;gap:8px 16px;transition:border-color .12s ease}
+  .card:hover{border-color:#b9cdbb}
+  @media (prefers-color-scheme: dark){.card:hover{border-color:#4a5d4c}}
+  .card.fresh{border:1.5px solid var(--fresh);background:linear-gradient(180deg,var(--ok-bg),var(--paper) 130%)}
+  @media (prefers-color-scheme: dark){.card.fresh{background:var(--paper)}}
+  .card.tried{opacity:.55}
+  .code-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  code.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.38rem;font-weight:900;letter-spacing:.045em;line-height:1.2}
+  .expires{color:var(--warn);font-size:.8rem;font-weight:650;background:var(--warn-bg);border-radius:999px;padding:2px 9px}
+  .badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:800;white-space:nowrap;line-height:1.35}
+  .badge.ok{background:var(--ok-bg);color:var(--ok)} .badge.warn{background:var(--warn-bg);color:var(--warn)} .badge.bad{background:var(--bad-bg);color:var(--bad)}
+  .badge.plat{background:var(--ink);color:var(--paper);letter-spacing:.03em}
+  .badge.freshb{background:var(--fresh);color:#fff}
+  @media (prefers-color-scheme: dark){.badge.freshb{color:#0c1a12}.badge.plat{background:var(--paper2);color:var(--ink);border:1px solid var(--line)}}
+  .sub{color:var(--muted);font-size:.87rem;display:flex;flex-wrap:wrap;gap:3px 14px;margin-top:5px}
+  .sub a{font-weight:650}
+  .card-actions{display:flex;flex-direction:column;gap:7px;align-items:stretch;justify-content:center;min-width:96px}
+  .card-actions .btn.quiet{min-height:38px}
+  @media (max-width:640px){.card{grid-template-columns:1fr;padding:15px}.card-actions{flex-direction:row;flex-wrap:wrap}.card-actions .btn{flex:1}.bigcode{font-size:2.35rem}h1{font-size:1.8rem}.hero{padding:22px 18px 19px}.spotlight{padding:19px 18px}.spot-actions{width:100%}.spot-actions .btn{flex:1}
+  main{padding-top:14px}.hero{padding:18px 16px 15px}.lede{font-size:.9rem}.meta{margin:10px 0}.meta>div{padding:9px 11px}.meta dd{font-size:.9rem}.spotlight{padding:15px 16px;margin:10px 0;gap:12px}.bigcode{font-size:2rem}.callout{padding:12px 14px;margin:10px 0}.list{margin-top:10px}}
+  .empty{color:var(--muted);padding:28px 22px;text-align:center;background:var(--paper);border:1.5px dashed var(--line);border-radius:var(--radius);font-weight:550}
+  /* sections */
+  .callout{border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:14px 0;background:var(--paper);box-shadow:var(--shadow);line-height:1.65}
+  .callout.warn{background:var(--warn-bg);border:1.5px solid #e8c96a;color:#4a3500;box-shadow:none}
+  @media (prefers-color-scheme: dark){.callout.warn{color:var(--warn);border-color:transparent}}
+  .callout strong{display:block;margin-bottom:4px;font-size:1rem}
+  .channels{display:grid;gap:10px}
+  .channel{display:block;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:15px 18px;text-decoration:none;color:inherit;box-shadow:var(--shadow);font-weight:700;transition:border-color .12s ease,transform .12s ease}
+  .channel:hover{border-color:var(--fresh);transform:translateY(-1px);text-decoration:none}
+  .channel small{display:block;color:var(--muted);font-weight:500;margin-top:2px}
+  .channel::after{content:"→";float:right;color:var(--fresh);font-weight:900;margin-top:2px}
+  /* —— 手机端首屏压缩：横幅/统计/最新码全部收紧，让列表第一条码落在首屏内 —— */
+  @media (max-width:640px){
+    main{padding:10px 10px 40px}
+    .hero{padding:11px 13px 10px;border-radius:14px}
+    .hero::before,.hero::after{display:none}
+    .hero-top{margin-bottom:5px;gap:6px}
+    .live-pill{font-size:.7rem;padding:2px 8px;gap:5px}
+    .hero-note{display:none}
+    h1{font-size:1.32rem;line-height:1.2;margin:0 0 4px}
+    .lede{font-size:.8rem;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .meta{margin:7px 0;padding:2px;border-radius:12px}
+    .meta>div{padding:5px 8px}
+    .meta dt{font-size:.6rem;letter-spacing:.02em;white-space:nowrap;overflow:hidden}
+    .meta dd{font-size:.79rem;line-height:1.3;margin-top:1px}
+    .meta dd small{display:none}
+    .meta dd br{display:none}
+    #refreshNow{min-height:27px!important;padding:2px 7px!important;font-size:.74rem;margin-left:4px!important}
+    #newAlert{margin:7px 0;padding:8px 11px}
+    .spotlight{padding:10px 12px;margin:7px 0;gap:7px;border-radius:14px}
+    .spotlight .label{font-size:.72rem;gap:6px}
+    .bigcode{font-size:1.6rem;margin-top:2px;letter-spacing:.04em;line-height:1.1}
+    .spot-meta{font-size:.74rem;margin-top:2px;line-height:1.35}
+    .spot-actions{width:100%;gap:6px;flex-wrap:nowrap}
+    .spot-actions .btn,.btn.big{flex:1;min-height:35px;padding:5px 7px;font-size:.8rem}
+    section[aria-label="邀请码列表"] h2{margin-top:4px!important;font-size:1.08rem}
+    section[aria-label="邀请码列表"] .hint{font-size:.76rem;line-height:1.45;margin-bottom:5px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+    .controls{padding:6px;margin-top:5px;border-radius:10px}
+    .checkbar{padding:6px;margin-top:5px;border-radius:10px}
+    .searchrow input[type="search"],.searchrow select,.filter-toggle{min-height:36px}
+    .list{gap:8px;margin-top:8px}
+    .card{padding:10px 12px;border-radius:12px;gap:5px 10px}
+    code.code{font-size:1.14rem}
+    .sub{font-size:.78rem;margin-top:3px}
+    .card-actions{gap:6px}
+    .card-actions .btn{min-height:33px;padding:4px 10px;font-size:.83rem}
+    .callout{padding:11px 13px;margin:10px 0}
+    h2{margin-top:26px}
+  }
+  .platgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px}
+  .platcard{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:15px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .platcard b{display:block;margin-bottom:3px;font-size:1rem}
+  .platcard span{color:var(--muted);font-size:.85rem;display:block;margin-bottom:12px;line-height:1.55;flex:1}
+  .platcard .btn{align-self:flex-start}
+  ol.steps{padding-left:1.3rem;line-height:1.7} ol.steps li{margin:0 0 9px;padding-left:4px}
+  ol.steps li::marker{color:var(--fresh);font-weight:900}
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;line-height:1.65;text-align:center}
+  /* widget */
+  #widget{display:none}
+  html[data-hatch-view="widget"] #app{display:none}
+  html[data-hatch-view="widget"] #widget{display:flex;flex-direction:column;justify-content:center;height:100vh;padding:16px;gap:5px}
+  #widget .w-label{font-size:.75rem;color:var(--muted);font-weight:700}
+  #widget .w-code{font-family:ui-monospace,Menlo,monospace;font-size:1.8rem;font-weight:900;letter-spacing:.05em;color:var(--accent-strong)}
+  #widget .w-count{font-size:.92rem;font-weight:650}
+  html[data-hatch-size="small"] #widget .w-code{font-size:1.35rem}
+  html[data-hatch-size="small"] #widget{padding:10px 12px;gap:2px;line-height:1.3}
+  html[data-hatch-size="small"] #widget .w-label{font-size:.68rem;line-height:1.3}
+  html[data-hatch-size="small"] #widget .w-count{font-size:.82rem;line-height:1.35}
+  html[data-hatch-size="watch"] #widget,html[data-hatch-size="watch_round"] #widget{padding:10px 12px;gap:2px;line-height:1.3}
+  html[data-hatch-size="watch"] #widget .w-code,html[data-hatch-size="watch_round"] #widget .w-code{font-size:1.3rem;line-height:1.15}
+  html[data-hatch-size="watch"] #widget .w-label,html[data-hatch-size="watch_round"] #widget .w-label{font-size:.68rem;line-height:1.3}
 </style>
 </head>
 <body>
-<header><nav><div class="brand"><span class="mark" aria-hidden="true">豆</span>群友的小豆邀请码站</div><span class="badge">社区分享</span></nav></header>
-<main>
-  <section class="hero">
-    <div class="intro"><h1>小豆邀请码共享站</h1><p>汇总公开分享的邀请码。复制后到小豆 App 试用，能否领取以 App 的提示为准。</p></div>
-    <div class="featured">
-      <h2>最新可能可用</h2>
-      <strong id="featured-code">—</strong>
-      <p id="featured-meta">正在读取邀请码</p>
-      <div class="actions">
-        <button type="button" id="copy-featured" class="primary" disabled>复制邀请码</button>
-        <button type="button" id="next-featured" class="secondary" disabled>试过了，换下一个</button>
-      </div>
+
+<section id="widget" aria-label="小豆邀请码小组件">
+  <div class="w-label">● 最新可能可用 · 小豆邀请码</div>
+  <div class="w-code" id="wCode">FG83KC</div>
+  <div class="w-count" id="wCount">可能可用 2 个 · 共 6 个码</div>
+  <div class="w-label" id="wTime">快照 2026-11-24 19:02 北京时间</div>
+</section>
+
+<main id="app">
+  <div class="topstrip">⚡ <b>全网最快抓码</b> · 20 秒一刷 · <b>双源合流</b> · 假码秒踢 · <b>新码一到立刻提醒</b> · 点一下码就到手</div>
+  <header class="hero">
+    <div class="hero-top"><span class="live-pill"><span class="dot"></span>实时巡检中 · 20 秒刷新</span><span class="hero-note">X · 微博 · 小红书 · 抖音 · LINUX DO · 微信</span></div>
+    <h1>小豆邀请码抓码站</h1>
+    <p class="lede">社区收集的豆包小豆邀请码，不只盯 X —— 微博、LINUX DO 等平台的公开分享也一并收录，每个码都标清来源平台和原帖，并先过一遍格式检查：必须是 6 位、字母和数字都有，全字母、全数字、5 位、OPENAI 这类英文词直接不显示。这不是豆包或字节跳动的官方页面。<strong>一码只能用一次，越新越有机会，请尽快尝试。</strong></p>
+  </header>
+
+  <section aria-label="小豆邀请码免费送" style="display:flex;gap:20px;align-items:center;background:#fff7e6;border:3px solid #ff9628;border-radius:20px;padding:12px 16px;margin:14px 0 0;box-shadow:0 6px 18px rgba(255,150,40,.20)">
+    <div style="flex:1;min-width:0">
+      <div style="font-size:22px;font-weight:800;line-height:1.2">小豆邀请码免费送</div>
+      <div style="font-size:15px;font-weight:700;color:#c2410c;margin-top:5px;line-height:1.4">群号：17620137</div>
+      <div style="font-size:13px;color:#5f6d62;margin-top:4px">扫一扫二维码，加入群聊 · 点图可放大保存</div>
     </div>
+    <a href="qun.jpg" target="_blank" rel="noopener" title="点开保存二维码" style="flex:none"><img id="qqQr" src="qun-qr.jpg" alt="小豆邀请码免费送 QQ群二维码，群号 17620137，扫一扫加入群聊" style="width:110px;height:110px;flex:none;border-radius:10px;background:#fff"></a>
   </section>
-  <aside class="rule"><strong>领到后请返码</strong><p>成功激活后，每人可邀请 3 位朋友。请把新邀请码发回群里，给其他群友也留个机会。</p></aside>
-  <section class="join" aria-labelledby="join-heading">
+
+  <dl class="meta">
+    <div><dt>最后更新（数据源）</dt><dd id="lastUpdated">2026-11-24 19:02 北京时间</dd></div>
+    <div><dt>巡检 · 本页刷新</dt><dd>双源数据约每 5 分钟写入<br><small>本页每 20 秒自动拉取一次（原站是 60 秒）</small></dd></div>
+    <div><dt>下次刷新</dt><dd><span id="countdown">20</span> 秒 <button type="button" class="btn quiet" id="refreshNow" style="min-height:36px;padding:4px 10px;margin-left:6px">立即刷新</button></dd></div>
+    <div><dt>当前收录</dt><dd id="summary">6 个码，其中可能可用 2 个</dd></div>
+  </dl>
+
+  <div id="newAlert" role="status"></div>
+
+  <!-- 最新可用码 spotlight -->
+  <div class="spotlight" id="spotlight">
     <div>
-      <h2 id="join-heading">扫码加入 QQ 群</h2>
-      <p>小豆邀请码免费送 · 群号：17620137</p>
-      <p>扫一扫二维码加入群聊，领到邀请码后请把新码发回群里。</p>
+      <div class="label"><span class="dot"></span><span id="spotLabel">最新一个可能可用的码 · 先试这个</span></div>
+      <div class="bigcode" id="spotCode">FG83KC</div>
+      <div class="spot-meta" id="spotMeta">来自 X · @tsaielio · 2026-11-24 18:36:44 北京时间</div>
     </div>
-    <img src="qun.jpg" alt="QQ 群二维码：小豆邀请码免费送，群号 17620137" width="520" height="944">
-  </section>
-  <section class="board" aria-labelledby="list-heading">
-    <div class="toolbar">
-      <div><h2 id="list-heading">邀请码列表</h2><p id="feed-status" class="small" role="status">正在连接公开码源</p></div>
-      <div class="actions">
-        <label><input type="checkbox" id="auto" checked>20 秒自动刷新</label>
-        <button type="button" class="secondary" id="refresh">立即刷新</button>
+    <div class="spot-actions">
+      <button type="button" class="btn big" id="spotCopy">复制这个码</button>
+      <button type="button" class="btn big quiet" id="spotClaim">一键领码</button>
+      <button type="button" class="btn big quiet" id="nextBtn">试过了 → 换下一个可用码</button>
+    </div>
+  </div>
+
+  <section aria-label="邀请码列表">
+    <h2 style="margin-top:8px">邀请码</h2>
+    <p class="hint">新码在上，15 分钟内发出的会标「实时新码」并排在最前。小豆邀请码必须是 6 位字母数字、且字母和数字都有，全字母、全数字、5 位、OPENAI / CLOUD 这类英文词本站直接不收录、不显示；3 个字母连在一起、或 3 个数字连在一起的也直接不收；外国品牌名（KFC 这类）、型号词（V50 这类）、协议梗、骂人话（2B、SB、91、78、13、27 这类）一律不收。已用怎么看：豆包没有官方核查接口，原站按原帖回复数推断——回复 0 是可能可用，有回复就是已使用。已使用的码只显示一次，下次更新就踢掉；重复出现的码不再当新码报。点「我试过了」会记在本机，下次更新也踢掉。</p>
+
+    <div class="checkbar">
+      <input type="text" id="checkInput" placeholder="粘贴一个码，先验格式再用" aria-label="手动检查邀请码格式" maxlength="24" autocomplete="off" spellcheck="false">
+      <button type="button" class="btn" id="checkBtn">检查这个码</button>
+      <div class="check-result" id="checkResult" role="status"></div>
+    </div>
+
+    <div class="controls">
+      <div class="searchrow">
+        <input type="search" id="searchBox" placeholder="搜邀请码 / 作者 / 平台" aria-label="搜索邀请码">
+        <select id="sortSel" aria-label="排序">
+          <option value="newest">最新在前</option>
+          <option value="chance">最可能可用在前</option>
+          <option value="oldest">最早在前</option>
+        </select>
+        <button type="button" class="btn quiet filter-toggle" id="filterToggle" aria-expanded="false" aria-controls="filterPanel">筛选<span class="fcount" id="filterCount"></span> ▾</button>
+      </div>
+      <div id="filterPanel" hidden>
+        <div class="pills" id="platFilters" aria-label="按来源平台筛选"></div>
+        <div class="pills" id="statusFilters" aria-label="按状态筛选"></div>
+        <div class="toggles">
+          <label><input type="checkbox" id="freshOnly"> 只看 15 分钟内的实时码</label>
+          <label><input type="checkbox" id="availOnly"> 只看可能可用</label>
+          <label><input type="checkbox" id="soundOn"> 有新可用码时响一声</label>
+          <label><input type="checkbox" id="notifyOn"> 新码推送到手机（锁屏也提醒）</label>
+          <label><input type="checkbox" id="autoOn" checked> 自动刷新</label>
+        </div>
       </div>
     </div>
-    <div class="filters">
-      <input type="search" placeholder="搜邀请码或发布者" id="query" aria-label="搜邀请码或发布者">
-      <select id="filter" aria-label="筛选邀请码状态">
-        <option value="available">可能可用</option>
-        <option value="all">全部未试</option>
-        <option value="tried">我试过的</option>
-      </select>
-    </div>
-    <div id="list"></div>
-    <button type="button" class="secondary" id="more" hidden style="margin-top:12px">显示更多</button>
+
+    <div class="list" id="list"></div>
+    <p class="hint" style="margin-top:10px">一码只能用一次。复制后请尽快在小豆 App 里使用；不能用就在该码上点「我试过了」，再点上方「换下一个可用码」接着试。点「一键领码」会复制码并打开小豆官网，你去 App 里粘贴就行。</p>
   </section>
-  <footer>社区整理 · 非豆包官方。试码记录仅保存在当前浏览器。数据来自 <a href="https://good1uck.github.io/xiaodou-codes/" target="_blank" rel="noopener">good1uck</a> 和 <a href="https://paipiange.github.io/xiaodou-codes/" target="_blank" rel="noopener">派派</a> 的公开码源。</footer>
+
+  <div class="callout">
+    <strong>社区收集，非官方 · 来源比原站更广</strong>
+    邀请码来自 X、微博、LINUX DO 等平台的公开帖子，状态按回复数和后续确认帖判断，不保证当前仍可用。原站只收 X，本站在此基础上补入了微博豆包官方帖和 LINUX DO 的码，并支持按平台筛选。
+  </div>
+
+  <section>
+    <h2>去各平台自己搜新码</h2>
+    <p class="hint">各平台站内搜索没有统一的公开直达链接，下面给你现成的搜索词，点「复制搜索词」后到对应 App / 网站里粘贴搜索，认准刚刚发出的帖子。</p>
+    <div class="platgrid">
+      <div class="platcard"><b>X（推特）</b><span>原站的主要来源，更新最快</span><button type="button" class="btn quiet" data-kw="小豆 邀请码">复制搜索词</button></div>
+      <div class="platcard"><b>微博</b><span>豆包官方微博评论区常有人放码</span><button type="button" class="btn quiet" data-kw="小豆 邀请码">复制搜索词</button></div>
+      <div class="platcard"><b>小红书</b><span>搜体验分享帖，码常藏在评论里</span><button type="button" class="btn quiet" data-kw="小豆 邀请码">复制搜索词</button></div>
+      <div class="platcard"><b>抖音</b><span>搜小豆体验视频，看最新评论</span><button type="button" class="btn quiet" data-kw="小豆 邀请码">复制搜索词</button></div>
+      <div class="platcard"><b>LINUX DO</b><span>论坛里有专门的分享帖</span><button type="button" class="btn quiet" data-kw="小豆 邀请码">复制搜索词</button></div>
+      <div class="platcard"><b>微信</b><span>搜公众号 / 视频号的体验帖</span><button type="button" class="btn quiet" data-kw="小豆 邀请码">复制搜索词</button></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>其他渠道</h2>
+    <div class="channels">
+      <a class="channel" href="https://good1uck.github.io/xiaodou-codes/" target="_blank" rel="noopener">原站 · 小豆邀请码抓码站（只收 X）<small>good1uck.github.io · 本站的 X 数据就来自它的公开数据文件</small></a>
+      <a class="channel" href="https://paipiange.github.io/xiaodou-codes/" target="_blank" rel="noopener">派派 · 小豆邀请码抓码站（社区收集）<small>paipiange.github.io · 本站第二数据源，双源合流</small></a>
+      <a class="channel" href="https://betteropc.com/ai-products/invite-codes/xiaodou" target="_blank" rel="noopener">BetterOPC 小豆邀请码共享页<small>betteropc.com · 码会很快被领走，建议开着页面多刷新</small></a>
+      <a class="channel" href="https://m.weibo.cn/detail/5368723595591761" target="_blank" rel="noopener">豆包官方微博帖<small>微博 · 本站收录的 Q3F82N、S23JFN、ZFGCSX 三个码出自这条帖子</small></a>
+      <a class="channel" href="https://linux.do/t/topic/3232250?page=2" target="_blank" rel="noopener">LINUX DO 小豆邀请码分享帖<small>linux.do · 本站收录的 SQ9WPU 出自这条帖子</small></a>
+      <a class="channel" href="https://x.com/yunche1bxh/status/2125140760903524770" target="_blank" rel="noopener">500 人免码体验招募（请打开原帖拿完整报名表）<small>X · @yunche1bxh · 2026-11-24 · 需填用过哪些 AI 助理、想让小豆帮你干什么，以及豆包账号 UID</small></a>
+      <a class="channel" href="https://x.com/peng_li60679/status/2125147005530112060" target="_blank" rel="noopener">今晚 20:00 北京时间评论区放码（@peng_li60679）<small>X · 2026-11-24</small></a>
+    </div>
+  </section>
+
+  <section>
+    <h2>不用邀请码的路径</h2>
+    <p>有人说豆包老号有机会免排队。App Store 搜「小豆 豆包旗下」可以找到小豆 App。</p>
+    <ol class="steps">
+      <li><strong>打开豆包 App</strong>：用已有的豆包老账号登录。</li>
+      <li><strong>点头像进设置</strong>：从个人页进入设置。</li>
+      <li><strong>找「邀请好友体验小豆」</strong>：若入口还在，可以尝试直接邀请，无需另外的邀请码。</li>
+    </ol>
+    <div class="callout warn">
+      <strong>别付钱买码</strong>
+      闲鱼等平台已有人反映买码被骗。还有卖家要求先付押金、激活后把系统里新生成的码返还再转卖的套路。请勿付钱购买邀请码。
+    </div>
+  </section>
+
+  <footer>
+    本站数据来自公开帖子的社区整理：实时拉取原站与派派两个公开数据文件并合流去重，微博与 LINUX DO 部分为人工核对后补入的快照（补入于 2026-11-24）。与豆包、字节跳动无关。
+  </footer>
 </main>
-<div id="message" role="status"></div>
-<noscript>请开启 JavaScript 以刷新和复制邀请码。</noscript>
+
 <script>
-"use strict";
-
-const sources = [
-  {name: "good1uck", url: "https://good1uck.github.io/xiaodou-codes/codes.json"},
-  {name: "派派", url: "https://paipiange.github.io/xiaodou-codes/codes.json"}
+var DATA_URLS=[
+  {name:"原站",url:"https://good1uck.github.io/xiaodou-codes/codes.json"},
+  {name:"派派",url:"https://paipiange.github.io/xiaodou-codes/codes.json"}
 ];
-const element = id => document.getElementById(id);
-const storageKey = "xiaodou-community-tried-v1";
-let tried = new Set();
-try {
-  const saved = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
-  if (Array.isArray(saved)) tried = new Set(saved);
-} catch (error) {
-  // Trial marks can still be used for this visit.
+var STATUS_LABEL = {maybe_available:"可能可用", maybe_used:"已使用", confirmed_used:"已使用"};
+var STATUS_CLASS = {maybe_available:"ok", maybe_used:"bad", confirmed_used:"bad"};
+/* 已用怎么看：豆包没有官方核查接口，原站是按原帖回复数推断的——回复 0 = 可能可用，回复 >0 = 已使用，人工核对过的 = 已使用。
+   所以“已使用”是推断，不是 100% 准。显示一次后，下次更新就踢掉。 */
+function isUsedItem(it){return it.status!=="maybe_available"||(it.replyCount!=null&&it.replyCount>0);}
+var PLATFORMS = ["all","X","微博","小红书","抖音","LINUX DO","微信","官方邀请页","其他"];
+
+/* 人工补入的多平台码（原站没有）：状态均为已确认被用 */
+var EXTRA_CODES = [
+  {code:"Q3F82N", platform:"微博", author:"豆包官方微博", postUrl:"https://m.weibo.cn/detail/5368723595591761", postedAt:"时间见原帖", postedAtUtc:null, replyCount:null, status:"confirmed_used"},
+  {code:"S23JFN", platform:"微博", author:"豆包官方微博", postUrl:"https://m.weibo.cn/detail/5368723595591761", postedAt:"时间见原帖", postedAtUtc:null, replyCount:null, status:"confirmed_used"},
+  {code:"ZFGCSX", platform:"微博", author:"豆包官方微博", postUrl:"https://m.weibo.cn/detail/5368723595591761", postedAt:"时间见原帖", postedAtUtc:null, replyCount:null, status:"confirmed_used"},
+  {code:"SQ9WPU", platform:"LINUX DO", author:"Sgldbhxs", postUrl:"https://linux.do/t/topic/3232250?page=2", postedAt:"2026-11-24 05:37（原帖显示时间）", postedAtUtc:null, replyCount:null, status:"confirmed_used"}
+];
+
+/* 构建时快照（2026-11-24 19:02 北京时间从原站抓取），实时拉取成功后会被替换 */
+var SNAPSHOT = {"lastUpdated":"2026-11-24 19:02 北京时间","codes":[
+{"code":"FG83KC","author":"tsaielio","postUrl":"https://x.com/tsaielio/status/2125176786560676175","postedAt":"2026-11-24 18:36:44 北京时间","postedAtUtc":"2026-11-24T10:36:44.000Z","replyCount":0,"status":"maybe_available","expires":"2026-11-26 18:35"},
+{"code":"UH7SA9","author":"IderSp27732","postUrl":"https://x.com/IderSp27732/status/2125167573172146429","postedAt":"2026-11-24 18:00:07 北京时间","postedAtUtc":"2026-11-24T10:00:07.000Z","replyCount":0,"status":"maybe_available"},
+{"code":"J59A3K","author":"danielj_real","postUrl":"https://x.com/danielj_real/status/2125158936101965966","postedAt":"2026-11-24 17:25:48 北京时间","postedAtUtc":"2026-11-24T09:25:48.000Z","replyCount":3,"status":"maybe_used"},
+{"code":"3T3C3L","author":"CilantrolsSoap","postUrl":"https://x.com/CilantrolsSoap/status/2125153113665585248","postedAt":"2026-11-24 17:02:40 北京时间","postedAtUtc":"2026-11-24T09:02:40.000Z","replyCount":3,"status":"maybe_used","expires":"2026-11-26 11:09"},
+{"code":"L4TT9C","author":"windsolo1","postUrl":"https://x.com/windsolo1/status/2125142292248100960","postedAt":"2026-11-24 16:19:40 北京时间","postedAtUtc":"2026-11-24T08:19:40.000Z","replyCount":0,"status":"confirmed_used","expires":"2026-11-26 11:27"},
+]};
+
+var allCodes = [];
+var lastUpdatedText = SNAPSHOT.lastUpdated;
+var platFilter = "all", statusFilter = "all";
+function lsGet(k){try{return JSON.parse(localStorage.getItem(k)||"{}");}catch(e){return {};}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+var tried = lsGet("xiaodou-tried-v1"); /* 点过“我试过了”的码，存在本机，下次更新踢掉 */
+var usedShown = lsGet("xiaodou-used-shown-v1"); /* 已使用码第一次显示的时间，下次更新（20 秒后）踢掉 */
+var seenCodes = lsGet("xiaodou-seen-v1"); /* 见过的码，重复出现不再当新码报、不重复加入 */
+var copiedCode = null;
+var knownAvail = {};
+var countdown = 20;
+var audioCtx = null;
+
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function safeUrl(u){var t=String(u||"");return /^https:\/\//i.test(t)?esc(t):"";}
+function ageMin(item){if(!item.postedAtUtc)return null;var t=Date.parse(item.postedAtUtc);if(isNaN(t))return null;return Math.max(0,Math.round((Date.now()-t)/60000));}
+function ageText(item){var m=ageMin(item);if(m===null)return "";if(m<1)return "刚刚";if(m<60)return m+" 分钟前";var h=Math.floor(m/60);if(h<24)return h+" 小时前";return Math.floor(h/24)+" 天前";}
+function isFresh(item){var m=ageMin(item);return m!==null&&m<=15;}
+
+/* 格式检查：小豆邀请码必须是 6 位字母数字，且字母和数字都有。
+   全字母（如 OPENAI、CLOUD）、全数字、5 位等一律不算码，直接不显示。 */
+var BAD_WORDS=["OPENAI","CLOUD","DOUBAO","XIAODOU","CHATGPT","CLAUDE","GEMINI","GOOGLE","NVIDIA","AMAZON","MICROSOFT","ALIBABA","TENCENT","BYTEDANCE","COPILOT","DEEPSEEK","KIMIAI","QWENAI","DOUYIN","WECHAT","BAIDU","ABC123","123ABC","QWERTY","ASDFGH","ZXCVBN","AAAAAA","111111","000000","123456","ABCDEF"]; /* 品牌词 / 常见英文词 / 占位码：直接不收 */
+var BAD_STEMS=["OPENAI","GOOGLE","NVIDIA","DOUBAO","XIAODOU","CHATGPT","CLAUDE","GEMINI","CLOUD","OPEN","GOOG","NVDA","TESLA","APPLE","META"];
+/* 外国品牌名 + 协议梗：码里出现就踢，哥哥 2026-11-27 定（KFC、V50、2B、SB 这类） */
+var BAD_BRANDS=["KFC","MCD","MCDONALD","BURGER","STARBUCKS","SBUX","COKE","COCA","PEPSI","NIKE","ADIDAS","PUMA","REEBOK","SAMSUNG","SONY","INTEL","AMD","MICROSOFT","MSFT","AMAZON","AMZN","FACEBOOK","FB","INSTAGRAM","INSTA","YOUTUBE","YT","NETFLIX","DISNEY","TWITTER","TIKTOK","SHEIN","TEMU","BMW","BENZ","AUDI","TOYOTA","HONDA","NISSAN","MAZDA","HYUNDAI","KIA","VOLVO","PORSCHE","FERRARI","GUCCI","CHANEL","DIOR","ROLEX","LEGO","IKEA","ZARA","UNIQLO","VIVO","OPPO","XIAOMI","HUAWEI","HONOR","ONEPLUS","REALME","IQOO","REDMI","BAIDU","TENCENT","ALIBABA","TAOBAO","JD","PDD","MEITUAN","BILIBILI","ZHIHU","WEIBO","KUAISHOU","WECHAT","ALIPAY","DOUYIN","DIDI","LG","HP","DELL","LENOVO","ASUS","ACER","MSI","RAZER","LOGITECH","JBL","BOSE","PHILIPS","SIEMENS","NOKIA","MOTOROLA","VISA","MASTERCARD","PAYPAL","EBAY","WALMART","COSTCO","TARGET","SUBWAY","DOMINOS","PIZZA","HUT","BK","VW","UPS","DHL","FEDEX","HTTP","HTTPS","TCP","UDP","DNS","VPN","API","SDK","URL","WWW","FTP","SSH","SSL","TLS","GPU","CPU","WIFI","5G","4G","3G","NFT","BTC","ETH","USDT","DOGE","SOL","WEB3","DEFI","DAO","LLM","AGI","AIGC","GPT","IP","MAC","USB","HDMI","LAN","WAN","YYDS","XSWL","GKD","U1S1","404","502","666","520","1314","233","996","007"];
+var BAD_NUMBER_PAIRS=["91","78","13","27"]; /* 骂人谐音数字：91、78、13、27，含其中任意一对就踢 */
+var BAD_SEQUENCES=["2778","V50"]; /* 2778 = “爱吃几把”的谐音，哥哥 2026-11-24 纠正的；V50 = 型号词，哥哥 2026-11-27 让踢掉，单独再禁一遍 */
+var BAD_INSULTS=["JB","SB","CNM","NMSL","TMD","2B"]; /* 骂人缩写：JB、SB、2B（二逼）等，哥哥 2026-11-27 让踢掉 */
+function validateCode(raw){
+  var code=String(raw==null?"":raw).trim().toUpperCase();
+  if(!code)return {ok:false,code:code,reason:"空的，没有内容"};
+  if(/^M-[A-Z0-9]+$/.test(code))return {ok:false,link:true,code:code,reason:"这是官方邀请链接里的码（M- 开头），不是 6 位邀请码"};
+  if(code.length!==6)return {ok:false,code:code,reason:"共 "+code.length+" 位，小豆邀请码应为 6 位"};
+  if(!/^[A-Z0-9]{6}$/.test(code))return {ok:false,code:code,reason:"含字母和数字以外的字符"};
+  if(!/[A-Z]/.test(code))return {ok:false,code:code,reason:"全是数字，没有字母"};
+  if(!/[0-9]/.test(code))return {ok:false,code:code,reason:"全是字母，没有数字，可能是英文单词（如 OPENAI），不是邀请码"};
+  /* 3 个以上连在一起的也踢：3 个字母连着，或 3 个数字连着 */
+  var run=1, maxRun=1;
+  for(var i=1;i<code.length;i++){
+    var sameType=(/[0-9]/.test(code[i])===/[0-9]/.test(code[i-1]));
+    run=sameType?run+1:1;
+    if(run>maxRun)maxRun=run;
+  }
+  if(maxRun>=3)return {ok:false,code:code,reason:"有 "+maxRun+" 个字母或数字连在一起"};
+  if(BAD_WORDS.indexOf(code)!==-1)return {ok:false,code:code,reason:"是常见英文词 / 品牌词 / 占位码，不是邀请码"};
+  var lettersOnly=code.replace(/[0-9]/g,"");
+  if(BAD_WORDS.indexOf(lettersOnly)!==-1)return {ok:false,code:code,reason:"去掉数字后是品牌词 / 英文词，不是邀请码"};
+  for(var i=0;i<BAD_STEMS.length;i++){if(code.indexOf(BAD_STEMS[i])!==-1)return {ok:false,code:code,reason:"含有品牌词 "+BAD_STEMS[i]+"，不是邀请码"};}
+  for(var b=0;b<BAD_BRANDS.length;b++){if(code.indexOf(BAD_BRANDS[b])!==-1)return {ok:false,code:code,reason:"含外国品牌名 / 协议梗 "+BAD_BRANDS[b]+"，不是邀请码"};}
+  for(var j=0;j<BAD_NUMBER_PAIRS.length;j++){if(code.indexOf(BAD_NUMBER_PAIRS[j])!==-1)return {ok:false,code:code,reason:"含骂人谐音数字 "+BAD_NUMBER_PAIRS[j]};}
+  if(code.indexOf("2778")!==-1)return {ok:false,code:code,reason:"含 2778（爱吃几把的谐音）"};
+  if(code.indexOf("V50")!==-1)return {ok:false,code:code,reason:"含 V50（型号词，不是邀请码）"};
+  for(var k=0;k<BAD_INSULTS.length;k++){if(code.indexOf(BAD_INSULTS[k])!==-1)return {ok:false,code:code,reason:"含骂人缩写 "+BAD_INSULTS[k]};}
+  return {ok:true,code:code,reason:"格式正确：6 位字母数字，且字母和数字都有"};
 }
-const feeds = new Map();
-const formatter = new Intl.DateTimeFormat("zh-CN", {
-  timeZone: "Asia/Shanghai", month: "2-digit", day: "2-digit",
-  hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+function mergeCodes(xCodes){
+  var seen={}, out=[];
+  function add(c, platform){
+    var code=String(c.code==null?"":c.code).trim().toUpperCase();
+    if(!code)return;
+    if(seen[code])return; /* 同一次数据里重复的码，只留第一次出现的那条，不重复加入 */
+    seen[code]=1;
+    var item={code:code,platform:platform||"X",src:c._srcName||"原站",author:c.author,postUrl:c.postUrl,postedAt:c.postedAt,postedAtUtc:c.postedAtUtc,replyCount:c.replyCount,status:c.status,expires:c.expires,officialUrl:c.officialUrl};
+    item.check=validateCode(item.code);
+    if(!item.check.ok)return; /* 格式不合的直接不编入网站、不显示 */
+    if(tried[code])return; /* 点过“我试过了”的，下次更新直接踢掉 */
+    if(isUsedItem(item)){
+      var firstShown=usedShown[code];
+      if(firstShown&&Date.now()-firstShown>20000)return; /* 已使用显示过一次了，下次更新踢掉 */
+      if(!firstShown){usedShown[code]=Date.now();lsSet("xiaodou-used-shown-v1",usedShown);}
+      item.status="confirmed_used"; /* 统一显示为“已使用” */
+    }else{
+      seenCodes[code]=1;
+    }
+    out.push(item);
+  }
+  (xCodes||[]).forEach(function(c){add(c,c.platform||"X");});
+  EXTRA_CODES.forEach(function(c){add(c,c.platform);});
+  lsSet("xiaodou-seen-v1",seenCodes);
+  return out;
+}
+function counts(){
+  var c={all:allCodes.length,maybe_available:0,maybe_used:0,confirmed_used:0,tried:0,fresh:0,invalid:0};
+  var p={}; PLATFORMS.slice(1).forEach(function(k){p[k]=0;});
+  allCodes.forEach(function(it){
+    var valid=it.check&&it.check.ok;
+    if(!valid)c.invalid++;
+    else if(c[it.status]!=null)c[it.status]++;
+    if(tried[it.code])c.tried++;
+    if(valid&&isFresh(it)&&it.status==="maybe_available")c.fresh++;
+    if(p[it.platform]!=null)p[it.platform]++;else p["其他"]++;
+  });
+  c.plat=p; return c;
+}
+function filtered(){
+  var q=document.getElementById("searchBox").value.trim().toLowerCase();
+  var freshOnly=document.getElementById("freshOnly").checked;
+  var availOnly=document.getElementById("availOnly").checked;
+  var sort=document.getElementById("sortSel").value;
+  var out=allCodes.filter(function(it){
+    if(!it.check||!it.check.ok)return false; /* 第二道防线：不合规的在这里也直接剔除，绝不进页面 */
+    if(platFilter!=="all"&&it.platform!==platFilter)return false;
+    if(statusFilter==="tried"){if(!tried[it.code])return false;}
+    else if(statusFilter==="used"){if(!isUsedItem(it))return false;}
+    else if(statusFilter!=="all"){if(it.status!==statusFilter)return false;if(it.check&&!it.check.ok)return false;}
+    if(availOnly&&!(it.status==="maybe_available"&&it.check&&it.check.ok))return false;
+    if(freshOnly&&!isFresh(it))return false;
+    if(q){var hay=(it.code+" "+it.author+" "+it.platform).toLowerCase();if(hay.indexOf(q)===-1)return false;}
+    return true;
+  });
+  out.sort(function(a,b){
+    if(sort==="oldest")return (Date.parse(a.postedAtUtc||0)||0)-(Date.parse(b.postedAtUtc||0)||0);
+    if(sort==="chance"){
+      var rank={maybe_available:0,maybe_used:1,confirmed_used:2};
+      var d=rank[a.status]-rank[b.status]; if(d)return d;
+      return (Date.parse(b.postedAtUtc||0)||0)-(Date.parse(a.postedAtUtc||0)||0);
+    }
+    return (Date.parse(b.postedAtUtc||0)||0)-(Date.parse(a.postedAtUtc||0)||0);
+  });
+  return out;
+}
+function renderFilters(){
+  var c=counts();
+  var platOpts=[["all","全部平台",c.all]].concat(PLATFORMS.slice(1).map(function(p){return [p,p,c.plat[p]||0];}));
+  document.getElementById("platFilters").innerHTML='<span class="group-label">平台</span>'+platOpts.map(function(o){
+    return '<button type="button" class="pillbtn" data-plat="'+esc(o[0])+'" aria-pressed="'+(platFilter===o[0])+'">'+esc(o[1])+' '+o[2]+'</button>';
+  }).join("");
+  var stOpts=[["all","全部",c.all],["maybe_available","可能可用",c.maybe_available],["used","已使用",c.maybe_used+c.confirmed_used],["tried","我试过了",c.tried]];
+  document.getElementById("statusFilters").innerHTML='<span class="group-label">状态</span>'+stOpts.map(function(o){
+    return '<button type="button" class="pillbtn" data-status="'+esc(o[0])+'" aria-pressed="'+(statusFilter===o[0])+'">'+esc(o[1])+' '+o[2]+'</button>';
+  }).join("");
+}
+function nextAvailable(exclude){
+  var sorted=allCodes.filter(function(it){return it.status==="maybe_available"&&it.check&&it.check.ok&&!tried[it.code]&&it.code!==exclude;});
+  sorted.sort(function(a,b){return (Date.parse(b.postedAtUtc||0)||0)-(Date.parse(a.postedAtUtc||0)||0);});
+  return sorted[0]||null;
+}
+function renderSpotlight(){
+  var spot=nextAvailable(null);
+  var box=document.getElementById("spotlight");
+  if(!spot){box.style.display="none";return;}
+  box.style.display="flex";
+  document.getElementById("spotCode").textContent=spot.code;
+  var fresh=isFresh(spot);
+  document.getElementById("spotLabel").textContent=fresh?"实时新码 · 15 分钟内发出，先试这个":"最新一个可能可用的码 · 先试这个";
+  document.getElementById("spotMeta").textContent="来自 "+spot.platform+" · "+(spot.platform==="X"?"@":"")+spot.author+" · "+spot.postedAt+(ageText(spot)?" · "+ageText(spot):"");
+  document.getElementById("spotCopy").textContent=(copiedCode===spot.code)?"已复制 ✓":"复制这个码";
+}
+function updateFilterCount(){
+  var n=0;
+  if(platFilter!=="all")n++;
+  if(statusFilter!=="all")n++;
+  if(document.getElementById("freshOnly").checked)n++;
+  if(document.getElementById("availOnly").checked)n++;
+  document.getElementById("filterCount").textContent=n?n:"";
+}
+function render(){
+  updateFilterCount();
+  var c=counts();
+  document.getElementById("lastUpdated").textContent=lastUpdatedText||"—";
+  var s1=allCodes.filter(function(x){return x.src==="原站";}).length,s2=allCodes.filter(function(x){return x.src==="派派";}).length;
+  document.getElementById("summary").textContent=c.all+" 个码，其中可能可用 "+c.maybe_available+" 个 · 已使用 "+(c.maybe_used+c.confirmed_used)+" 个 · 15 分钟内新码 "+c.fresh+" 个 · 双源：原站 "+s1+" · 派派 "+s2;
+  document.getElementById("wCount").textContent="可能可用 "+c.maybe_available+" 个 · 共 "+c.all+" 个码";
+  document.getElementById("wTime").textContent="快照 "+(lastUpdatedText||"");
+  var spot=nextAvailable(null);
+  if(spot)document.getElementById("wCode").textContent=spot.code;
+  renderFilters(); renderSpotlight();
+  var rows=filtered();
+  var list=document.getElementById("list");
+  if(!rows.length){list.innerHTML='<div class="empty">没有符合当前筛选的邀请码。放宽筛选，或等下一轮刷新。</div>';return;}
+  list.innerHTML=rows.map(function(it){
+    var isT=tried[it.code];
+    var valid=it.check&&it.check.ok;
+    var fresh=isFresh(it)&&valid;
+    var statusHtml=isT?'<span class="badge bad">我试过了，不能用</span>':'<span class="badge '+(STATUS_CLASS[it.status]||"warn")+'">'+esc(STATUS_LABEL[it.status]||it.status)+'</span>';
+    if(!valid)statusHtml+=' <span class="badge bad">格式异常</span>';
+    var age=ageText(it);
+    var replies=(it.replyCount===null||it.replyCount===undefined)?"":" · 回复 "+it.replyCount;
+    var official=it.officialUrl?' · <a href="'+safeUrl(it.officialUrl)+'" target="_blank" rel="noopener">官方邀请页</a>':"";
+    return '<article class="card'+(fresh&&it.status==="maybe_available"?" fresh":"")+(isT?" tried":"")+(!valid?" invalid":"")+'">'
+      +'<div><div class="code-line"><code class="code">'+esc(it.code)+'</code>'
+      +(fresh?'<span class="badge freshb">实时新码</span>':"")
+      +'<span class="badge plat">'+esc(it.platform)+'</span>'+statusHtml
+      +(it.expires?'<span class="expires">有效至 '+esc(it.expires)+'</span>':"")
+      +'</div><div class="sub"><span>'+esc(it.postedAt)+(age?' · '+esc(age):"")+'</span><span>来源：<a href="'+safeUrl(it.postUrl)+'" target="_blank" rel="noopener">'+(it.platform==="X"?"@":"")+esc(it.author)+'</a>'+official+'</span><span>平台：'+esc(it.platform)+replies+'</span><span>数据源：'+esc(it.src||"原站")+'</span>'+(valid?"":'<span class="checkfail">格式检查未通过：'+esc(it.check.reason)+'</span>')+'</div></div>'
+      +'<div class="card-actions"><button type="button" class="btn" data-claim="'+esc(it.code)+'">一键领码</button><button type="button" class="btn quiet" data-copy="'+esc(it.code)+'">'+(copiedCode===it.code?"已复制 ✓":"复制")+'</button>'
+      +'<button type="button" class="btn quiet" data-tried="'+esc(it.code)+'">'+(isT?"取消标记":"我试过了")+'</button></div></article>';
+  }).join("");
+}
+function beep(){
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.frequency.value=880;g.gain.value=0.12;o.connect(g);g.connect(audioCtx.destination);
+    o.start();g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.35);o.stop(audioCtx.currentTime+0.36);
+  }catch(e){}
+}
+var alertedCodes=lsGet("xiaodou-alerted-v1");
+function checkNewAvail(){
+  var nowAvail={};
+  allCodes.forEach(function(it){if(it.status==="maybe_available"&&it.check&&it.check.ok)nowAvail[it.code]=1;});
+  var freshNew=Object.keys(nowAvail).filter(function(k){return !knownAvail[k]&&!alertedCodes[k];});
+  Object.keys(nowAvail).forEach(function(k){alertedCodes[k]=1;});
+  lsSet("xiaodou-alerted-v1",alertedCodes);
+  if(Object.keys(knownAvail).length&&freshNew.length){
+    var el=document.getElementById("newAlert");
+    el.innerHTML="<span>发现新可用码：<strong>"+esc(freshNew.join("、"))+"</strong> —— 越快试越好。</span><button type='button' class='btn' id='alertCopy'>复制第一个</button>";
+    el.className="show";
+    var b=document.getElementById("alertCopy");
+    if(b)b.addEventListener("click",function(){copyCode(freshNew[0]);});
+    if(document.getElementById("soundOn").checked)beep();
+    if(document.getElementById("notifyOn").checked&&"Notification" in window&&Notification.permission==="granted"){try{new Notification("小豆新码："+freshNew[0],{body:"共 "+freshNew.length+" 个新可用码，越快试越好 · 点开本站查看",tag:"xiaodou-new-code"});}catch(e){}}
+    setTimeout(function(){el.className="";},30000);
+  }
+  knownAvail=nowAvail;
+}
+function copyCode(code){
+  function done(){copiedCode=code;render();setTimeout(function(){if(copiedCode===code){copiedCode=null;render();}},1600);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done).catch(function(){fallback();});}
+  else fallback();
+  function fallback(){var ta=document.createElement("textarea");ta.value=code;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}document.body.removeChild(ta);done();}
+}
+function loadData(){
+  return Promise.all(DATA_URLS.map(function(s){
+    return fetch(s.url+"?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(function(j){return {src:s.name,j:j};}).catch(function(){return null;});
+  })).then(function(results){
+    var merged=[], latest="";
+    results.forEach(function(r){
+      if(!r||!r.j)return;
+      if(r.j.lastUpdated&&r.j.lastUpdated>latest)latest=r.j.lastUpdated;
+      (r.j.codes||[]).forEach(function(c){c._srcName=r.src;if(!c.platform)c.platform=(r.src==="派派"?"官方邀请页":"X");merged.push(c);});
+    });
+    if(!merged.length)throw new Error("双源都拉不到");
+    if(latest)lastUpdatedText=latest;
+    allCodes=mergeCodes(merged);
+    checkNewAvail(); render();
+  });
+}
+/* 一键领码：复制码 + 打开小豆官网，哥哥自己去 App 里粘贴（本站没有代填接口，不能代填） */
+function claimCode(code){
+  window.open("https://www.doubao.com/xiaodou/","_blank");
+  copyCode(code);
+  var el=document.getElementById("newAlert");
+  el.innerHTML="<span>码 <strong>"+esc(code)+"</strong> 已复制，小豆官网已打开，去 App 里粘贴使用（本站不能代填，得你自己粘贴）。</span>";
+  el.className="show";
+  setTimeout(function(){el.className="";},8000);
+}
+/* init with snapshot so page is never empty */
+allCodes=mergeCodes(SNAPSHOT.codes);
+allCodes.forEach(function(it){if(it.status==="maybe_available"&&it.check&&it.check.ok)knownAvail[it.code]=1;});
+render();
+loadData().catch(function(){/* 保留快照 */});
+
+document.getElementById("filterToggle").addEventListener("click",function(){
+  var panel=document.getElementById("filterPanel");
+  var open=panel.hidden;
+  panel.hidden=!open;
+  this.setAttribute("aria-expanded",open?"true":"false");
+  this.lastChild.textContent=open?" ▴":" ▾";
 });
-let records = [];
-let featured;
-let visibleCount = 18;
-let refreshing = false;
-let noticeTimer;
-let sourceSummary = '';
+document.getElementById("platFilters").addEventListener("click",function(e){var b=e.target.closest("button[data-plat]");if(!b)return;platFilter=b.getAttribute("data-plat");render();});
+document.getElementById("statusFilters").addEventListener("click",function(e){var b=e.target.closest("button[data-status]");if(!b)return;statusFilter=b.getAttribute("data-status");render();});
+document.getElementById("list").addEventListener("click",function(e){
+  var cl=e.target.closest("button[data-claim]");if(cl){claimCode(cl.getAttribute("data-claim"));return;}
+  var cb=e.target.closest("button[data-copy]");if(cb){copyCode(cb.getAttribute("data-copy"));return;}
+  var tb=e.target.closest("button[data-tried]");if(tb){var code=tb.getAttribute("data-tried");if(tried[code]){delete tried[code];}else{tried[code]=1;}lsSet("xiaodou-tried-v1",tried);render();}
+});
+document.getElementById("searchBox").addEventListener("input",render);
+document.getElementById("sortSel").addEventListener("change",render);
+document.getElementById("freshOnly").addEventListener("change",render);
+document.getElementById("availOnly").addEventListener("change",render);
+document.getElementById("spotCopy").addEventListener("click",function(){var s=nextAvailable(null);if(s)copyCode(s.code);});
+document.getElementById("spotClaim").addEventListener("click",function(){var s=nextAvailable(null);if(s)claimCode(s.code);});
+/* 新码手机提醒：勾选后向浏览器要通知权限，锁屏也能收到；拒绝就自动取消勾选 */
+(function(){var n=document.getElementById("notifyOn");if(!n)return;try{if(JSON.parse(localStorage.getItem("xiaodou-notify-v1")||"{}").on===1&&"Notification" in window&&Notification.permission==="granted")n.checked=true;}catch(e){}
+n.addEventListener("change",function(){if(!this.checked){try{localStorage.setItem("xiaodou-notify-v1",JSON.stringify({on:0}));}catch(e){}return;}if(!("Notification" in window)){this.checked=false;return;}var self=this;Notification.requestPermission().then(function(p){try{localStorage.setItem("xiaodou-notify-v1",JSON.stringify({on:p==="granted"?1:0}));}catch(e){}if(p!=="granted")self.checked=false;});});})();
+document.getElementById("nextBtn").addEventListener("click",function(){
+  var cur=nextAvailable(null);if(!cur)return;
+  tried[cur.code]=1;lsSet("xiaodou-tried-v1",tried);
+  var nxt=nextAvailable(null);
+  if(nxt){copyCode(nxt.code);}else{render();}
+});
+document.querySelectorAll("button[data-kw]").forEach(function(b){b.addEventListener("click",function(){
+  var kw=b.getAttribute("data-kw");
+  if(navigator.clipboard)navigator.clipboard.writeText(kw);
+  b.textContent="已复制，去粘贴搜索";setTimeout(function(){b.textContent="复制搜索词";},1600);
+});});
+document.getElementById("refreshNow").addEventListener("click",function(){countdown=20;loadData().catch(function(){});});
 
-function notify(message) {
-  clearTimeout(noticeTimer);
-  element("message").textContent = message;
-  noticeTimer = setTimeout(() => { element("message").textContent = ""; }, 3000);
-}
-
-function markTrial(code, isTried) {
-  if (isTried) tried.add(code);
-  else tried.delete(code);
-  try {
-    localStorage.setItem(storageKey, JSON.stringify([...tried]));
-  } catch (error) {
-    notify("浏览器未开放本地存储，本次试码记录仅在当前页面生效。");
+/* 手动验码：先验格式，再看本站是否已收录 */
+function runCheck(){
+  var r=validateCode(document.getElementById("checkInput").value);
+  var el=document.getElementById("checkResult");
+  if(r.ok){
+    var found=null;
+    allCodes.forEach(function(it){if(it.code.toUpperCase()===r.code)found=it;});
+    el.textContent="✓ "+r.code+" 格式正确（6 位字母数字，字母和数字都有）。"+(found?("本站已收录："+(STATUS_LABEL[found.status]||found.status)+" · 来自 "+found.platform+" "+(found.platform==="X"?"@":"")+found.author+"，"+found.postedAt+"。"):"本站暂未收录这个码，可以直接去小豆 App 里试。");
+    el.className="check-result show ok";
+  }else{
+    el.textContent="✗ "+(r.code||"（空）")+" 未通过检查："+r.reason+"。这种码在小豆里多半用不了，先回原帖核对有没有抄漏字符。";
+    el.className="check-result show bad";
   }
-  render();
 }
+document.getElementById("checkBtn").addEventListener("click",runCheck);
+document.getElementById("checkInput").addEventListener("keydown",function(e){if(e.key==="Enter")runCheck();});
 
-async function copyCode(code) {
-  try {
-    await navigator.clipboard.writeText(code);
-    notify("已复制 " + code);
-  } catch (error) {
-    window.prompt("请手动复制邀请码", code);
-  }
-}
-
-function parseTime(value) {
-  if (typeof value !== "string") return 0;
-  const match = value.trim().match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})(:\d{2})?(?:\s*北京时间)?$/);
-  const iso = match ? match[1] + "T" + match[2] + (match[3] || ":00") + "+08:00" : value;
-  return Date.parse(iso) || 0;
-}
-
-function normalize(item, source) {
-  if (!item || typeof item.code !== "string") return null;
-  const code = item.code.trim().toUpperCase();
-  if (!/^(?:M-)?[A-Z0-9]{6}$/.test(code)) return null;
-  let origin = null;
-  try {
-    const url = new URL(item.postUrl);
-    if (url.protocol === "https:") origin = url.href;
-  } catch (error) {
-    // A code can be shown without a link to the post.
-  }
-  const knownStatus = ["maybe_available", "maybe_used", "confirmed_used"];
-  return {
-    code, origin, source,
-    status: knownStatus.includes(item.status) ? item.status : "unknown",
-    author: typeof item.author === "string" ? item.author : "",
-    time: parseTime(item.postedAtUtc) || parseTime(item.postedAt),
-    expiry: parseTime(item.expires)
-  };
-}
-
-function statusText(record) {
-  if (record.expiry && record.expiry <= Date.now()) return "已过期";
-  return {maybe_available: "可能可用", maybe_used: "可能已用", confirmed_used: "已确认被用"}[record.status] || "待核实";
-}
-
-function available(record) {
-  return !tried.has(record.code) && statusText(record) === "可能可用";
-}
-
-function details(record) {
-  return [
-    record.source,
-    record.author && "@" + record.author.replace(/^@/, ""),
-    record.time && formatter.format(record.time) + " 北京时间"
-  ].filter(Boolean).join(" · ");
-}
-
-function make(tag, content, className) {
-  const node = document.createElement(tag);
-  if (content) node.textContent = content;
-  if (className) node.className = className;
-  return node;
-}
-
-function action(text, handler, className) {
-  const button = make("button", text, className);
-  button.type = "button";
-  button.addEventListener("click", handler);
-  return button;
-}
-
-function createCard(record) {
-  const card = make("article", "", "card");
-  const top = make("div", "", "card-top");
-  top.append(make("strong", record.code), make("span", statusText(record), "badge"));
-  const meta = make("p", details(record), "small");
-  if (record.origin) {
-    const link = make("a", "查看原帖");
-    link.href = record.origin;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    meta.append(" · ", link);
-  }
-  const actions = make("div", "", "card-actions");
-  const isTried = tried.has(record.code);
-  actions.append(
-    action("复制", () => copyCode(record.code)),
-    action(isTried ? "恢复为未试" : "我试过了", () => markTrial(record.code, !isTried), "secondary")
-  );
-  card.append(top, meta, actions);
-  return card;
-}
-
-function render() {
-  if (sourceSummary) {
-    element("feed-status").textContent = "可能可用 " + records.filter(available).length + " 个" + sourceSummary;
-  }
-  featured = records.find(available);
-  element("featured-code").textContent = featured?.code || "—";
-  element("featured-meta").textContent = featured ? details(featured) : "暂无可能可用的邀请码";
-  element("copy-featured").disabled = !featured;
-  element("next-featured").disabled = !featured;
-
-  const search = element("query").value.trim().toLowerCase();
-  const filter = element("filter").value;
-  const matches = records.filter(record => {
-    if (search && ![record.code, record.author, record.source].join(" ").toLowerCase().includes(search)) return false;
-    if (filter === "tried") return tried.has(record.code);
-    if (filter === "available") return available(record);
-    return !tried.has(record.code);
-  });
-  const list = element("list");
-  if (matches.length) {
-    list.replaceChildren(...matches.slice(0, visibleCount).map(createCard));
-  } else {
-    const message = !feeds.size && refreshing ? "正在读取…" :
-      !feeds.size ? "当前无法获取邀请码，稍后可重试。" :
-      filter === "available" && !search ? "暂时没有可能可用的码，可切换到「全部未试」查看。" : "没有符合条件的邀请码。";
-    list.replaceChildren(make("p", message, "empty"));
-  }
-  element("more").hidden = matches.length <= visibleCount;
-}
-
-async function loadFeed(source) {
-  const response = await fetch(source.url, {
-    cache: "no-store",
-    signal: AbortSignal.timeout(9000)
-  });
-  if (!response.ok) throw new Error("HTTP " + response.status);
-  const data = await response.json();
-  if (!Array.isArray(data.codes)) throw new Error("无效的数据格式");
-  return {
-    records: data.codes.map(item => normalize(item, source.name)).filter(Boolean),
-    updated: parseTime(data.lastUpdated)
-  };
-}
-
-async function refresh() {
-  if (refreshing) return;
-  refreshing = true;
-  element("refresh").disabled = true;
-  if (!feeds.size) render();
-
-  const results = await Promise.allSettled(sources.map(loadFeed));
-  const unique = new Map();
-  const rank = {unknown: 0, maybe_available: 1, maybe_used: 2, confirmed_used: 3};
-  let lastUpdated = 0;
-  let succeeded = 0;
-  results.forEach((result, index) => {
-    const key = sources[index].name;
-    if (result.status === "fulfilled") {
-      feeds.set(key, result.value);
-      succeeded++;
-    }
-    const feed = feeds.get(key);
-    if (!feed) return;
-    lastUpdated = Math.max(lastUpdated, feed.updated);
-    for (const record of feed.records) {
-      const previous = unique.get(record.code);
-      if (!previous ||
-          rank[record.status] > rank[previous.status] ||
-          (rank[record.status] === rank[previous.status] && record.time > previous.time)) {
-        unique.set(record.code, record);
-      }
-    }
-  });
-
-  records = [...unique.values()].sort((a, b) => b.time - a.time);
-  const updateText = lastUpdated ? " · 码源更新 " + formatter.format(lastUpdated) + " 北京时间" : "";
-  const pendingText = succeeded === sources.length ? "" : " · " + (sources.length - succeeded) + " 个码源暂不可达";
-  sourceSummary = updateText + pendingText || " · 已刷新";
-  refreshing = false;
-  element("refresh").disabled = false;
-  render();
-}
-
-element("copy-featured").addEventListener("click", () => { if (featured) copyCode(featured.code); });
-element("next-featured").addEventListener("click", () => { if (featured) markTrial(featured.code, true); });
-element("refresh").addEventListener("click", refresh);
-element("query").addEventListener("input", () => { visibleCount = 18; render(); });
-element("filter").addEventListener("change", () => { visibleCount = 18; render(); });
-element("more").addEventListener("click", () => { visibleCount += 18; render(); });
-setInterval(() => { if (element("auto").checked) refresh(); }, 20000);
-refresh();
+/* 20 秒倒计时自动刷新（原站 60 秒） */
+setInterval(function(){
+  if(!document.getElementById("autoOn").checked){document.getElementById("countdown").textContent="已暂停";return;}
+  countdown--; if(countdown<=0){countdown=20;loadData().catch(function(){});}
+  document.getElementById("countdown").textContent=countdown;
+},1000);
+/* 每分钟重算“几分钟前 / 实时”标签 */
+setInterval(render,60000);
 </script>
 </body>
 </html>
