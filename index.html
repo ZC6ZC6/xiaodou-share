@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>群友的小豆邀请码站</title>
+<style>
+:root{color-scheme:light;--ink:#26233c;--muted:#5e5a71;--violet:#5342aa;--deep:#32246f;--line:#e0dbec;--soft:#f0ecfc;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:#f8f7fb;color:var(--ink);font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main,nav{width:min(1080px,calc(100% - 48px));margin:auto}
+header{border-bottom:1px solid var(--line);background:var(--white)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:750}
+.mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--deep);color:white}
+.badge{display:inline-block;border-radius:999px;background:var(--soft);color:var(--deep);padding:4px 10px;font-size:13px;white-space:nowrap}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;margin:32px 0 16px;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:#eee9fc}
+.intro,.featured{padding:clamp(22px,4vw,42px)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(28px,4vw,46px);line-height:1.17;margin:0 0 13px}
+.intro p{max-width:390px;color:#4d4666}
+.featured{background:var(--deep);color:white;display:grid;align-content:center;justify-items:start;gap:8px}
+.featured h2{font-size:15px;color:#e6dcff;font-weight:600}
+.featured strong{font:700 clamp(26px,5vw,48px)/1.2 ui-monospace,monospace;letter-spacing:.06em;overflow-wrap:anywhere}
+.featured p{color:#e6dcff;font-size:13px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:5px}
+button,input,select{font:inherit}
+button{cursor:pointer;border:1px solid transparent;border-radius:10px;padding:8px 13px;background:var(--violet);color:white;font-size:14px;font-weight:650}
+button:disabled{opacity:.55;cursor:default}
+button.secondary{background:white;color:var(--deep);border-color:var(--line)}
+.featured button.secondary{background:transparent;color:white;border-color:#aa9cd7}
+.featured button.primary{background:#f3eeff;color:var(--deep)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #8867e4;outline-offset:3px}
+.rule{display:flex;align-items:baseline;gap:9px 14px;flex-wrap:wrap;padding:14px 19px;border:1px solid #e4d8aa;border-radius:14px;background:#fff8dd;color:#5b4117}
+.rule p{font-size:14px}
+.board{margin-top:30px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+h2{font-size:23px}
+.small{font-size:13px;color:var(--muted)}
+.toolbar label{display:inline-flex;align-items:center;gap:5px;font-size:14px}
+.filters{display:grid;grid-template-columns:minmax(150px,1fr) minmax(135px,auto);gap:9px;margin-bottom:12px}
+.filters input,.filters select{min-width:0;color:var(--ink);background:white;border:1px solid var(--line);border-radius:10px;padding:9px 11px}
+#list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{min-width:0;background:white;border:1px solid var(--line);border-radius:15px;padding:15px}
+.card-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px 9px}
+.card strong{font:700 21px/1.3 ui-monospace,monospace;overflow-wrap:anywhere;letter-spacing:.04em}
+.card .small{margin-top:8px;overflow-wrap:anywhere}
+.card a,footer a{color:var(--deep);text-underline-offset:3px}
+.card-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.empty{grid-column:1/-1;padding:24px;background:white;border:1px solid var(--line);border-radius:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:18px 0 24px;margin-top:25px;font-size:13px;color:var(--muted)}
+#message:empty{display:none}
+#message{position:fixed;right:14px;bottom:14px;max-width:calc(100% - 28px);border-radius:10px;background:var(--deep);color:white;padding:10px 13px;box-shadow:0 5px 18px #22174636}
+@media(max-width:790px){#list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:565px){main,nav{width:calc(100% - 28px)}.hero{grid-template-columns:1fr;margin-top:18px;border-radius:18px}#list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><nav><div class="brand"><span class="mark" aria-hidden="true">豆</span>群友的小豆邀请码站</div><span class="badge">社区分享</span></nav></header>
+<main>
+  <section class="hero">
+    <div class="intro"><h1>小豆邀请码共享站</h1><p>汇总公开分享的邀请码。复制后到小豆 App 试用，能否领取以 App 的提示为准。</p></div>
+    <div class="featured">
+      <h2>最新可能可用</h2>
+      <strong id="featured-code">—</strong>
+      <p id="featured-meta">正在读取邀请码</p>
+      <div class="actions">
+        <button type="button" id="copy-featured" class="primary" disabled>复制邀请码</button>
+        <button type="button" id="next-featured" class="secondary" disabled>试过了，换下一个</button>
+      </div>
+    </div>
+  </section>
+  <aside class="rule"><strong>领到后请返码</strong><p>成功激活后，每人可邀请 3 位朋友。请把新邀请码发回群里，给其他群友也留个机会。</p></aside>
+  <section class="board" aria-labelledby="list-heading">
+    <div class="toolbar">
+      <div><h2 id="list-heading">邀请码列表</h2><p id="feed-status" class="small" role="status">正在连接公开码源</p></div>
+      <div class="actions">
+        <label><input type="checkbox" id="auto" checked>20 秒自动刷新</label>
+        <button type="button" class="secondary" id="refresh">立即刷新</button>
+      </div>
+    </div>
+    <div class="filters">
+      <input type="search" placeholder="搜邀请码或发布者" id="query" aria-label="搜邀请码或发布者">
+      <select id="filter" aria-label="筛选邀请码状态">
+        <option value="available">可能可用</option>
+        <option value="all">全部未试</option>
+        <option value="tried">我试过的</option>
+      </select>
+    </div>
+    <div id="list"></div>
+    <button type="button" class="secondary" id="more" hidden style="margin-top:12px">显示更多</button>
+  </section>
+  <footer>社区整理 · 非豆包官方。试码记录仅保存在当前浏览器。数据来自 <a href="https://good1uck.github.io/xiaodou-codes/" target="_blank" rel="noopener">good1uck</a> 和 <a href="https://paipiange.github.io/xiaodou-codes/" target="_blank" rel="noopener">派派</a> 的公开码源。</footer>
+</main>
+<div id="message" role="status"></div>
+<noscript>请开启 JavaScript 以刷新和复制邀请码。</noscript>
+<script>
+"use strict";
+
+const sources = [
+  {name: "good1uck", url: "https://good1uck.github.io/xiaodou-codes/codes.json"},
+  {name: "派派", url: "https://paipiange.github.io/xiaodou-codes/codes.json"}
+];
+const element = id => document.getElementById(id);
+const storageKey = "xiaodou-community-tried-v1";
+let tried = new Set();
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
+  if (Array.isArray(saved)) tried = new Set(saved);
+} catch (error) {
+  // Trial marks can still be used for this visit.
+}
+const feeds = new Map();
+const formatter = new Intl.DateTimeFormat("zh-CN", {
+  timeZone: "Asia/Shanghai", month: "2-digit", day: "2-digit",
+  hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+});
+let records = [];
+let featured;
+let visibleCount = 18;
+let refreshing = false;
+let noticeTimer;
+let sourceSummary = '';
+
+function notify(message) {
+  clearTimeout(noticeTimer);
+  element("message").textContent = message;
+  noticeTimer = setTimeout(() => { element("message").textContent = ""; }, 3000);
+}
+
+function markTrial(code, isTried) {
+  if (isTried) tried.add(code);
+  else tried.delete(code);
+  try {
+    localStorage.setItem(storageKey, JSON.stringify([...tried]));
+  } catch (error) {
+    notify("浏览器未开放本地存储，本次试码记录仅在当前页面生效。");
+  }
+  render();
+}
+
+async function copyCode(code) {
+  try {
+    await navigator.clipboard.writeText(code);
+    notify("已复制 " + code);
+  } catch (error) {
+    window.prompt("请手动复制邀请码", code);
+  }
+}
+
+function parseTime(value) {
+  if (typeof value !== "string") return 0;
+  const match = value.trim().match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2})(:\d{2})?(?:\s*北京时间)?$/);
+  const iso = match ? match[1] + "T" + match[2] + (match[3] || ":00") + "+08:00" : value;
+  return Date.parse(iso) || 0;
+}
+
+function normalize(item, source) {
+  if (!item || typeof item.code !== "string") return null;
+  const code = item.code.trim().toUpperCase();
+  if (!/^(?:M-)?[A-Z0-9]{6}$/.test(code)) return null;
+  let origin = null;
+  try {
+    const url = new URL(item.postUrl);
+    if (url.protocol === "https:") origin = url.href;
+  } catch (error) {
+    // A code can be shown without a link to the post.
+  }
+  const knownStatus = ["maybe_available", "maybe_used", "confirmed_used"];
+  return {
+    code, origin, source,
+    status: knownStatus.includes(item.status) ? item.status : "unknown",
+    author: typeof item.author === "string" ? item.author : "",
+    time: parseTime(item.postedAtUtc) || parseTime(item.postedAt),
+    expiry: parseTime(item.expires)
+  };
+}
+
+function statusText(record) {
+  if (record.expiry && record.expiry <= Date.now()) return "已过期";
+  return {maybe_available: "可能可用", maybe_used: "可能已用", confirmed_used: "已确认被用"}[record.status] || "待核实";
+}
+
+function available(record) {
+  return !tried.has(record.code) && statusText(record) === "可能可用";
+}
+
+function details(record) {
+  return [
+    record.source,
+    record.author && "@" + record.author.replace(/^@/, ""),
+    record.time && formatter.format(record.time) + " 北京时间"
+  ].filter(Boolean).join(" · ");
+}
+
+function make(tag, content, className) {
+  const node = document.createElement(tag);
+  if (content) node.textContent = content;
+  if (className) node.className = className;
+  return node;
+}
+
+function action(text, handler, className) {
+  const button = make("button", text, className);
+  button.type = "button";
+  button.addEventListener("click", handler);
+  return button;
+}
+
+function createCard(record) {
+  const card = make("article", "", "card");
+  const top = make("div", "", "card-top");
+  top.append(make("strong", record.code), make("span", statusText(record), "badge"));
+  const meta = make("p", details(record), "small");
+  if (record.origin) {
+    const link = make("a", "查看原帖");
+    link.href = record.origin;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    meta.append(" · ", link);
+  }
+  const actions = make("div", "", "card-actions");
+  const isTried = tried.has(record.code);
+  actions.append(
+    action("复制", () => copyCode(record.code)),
+    action(isTried ? "恢复为未试" : "我试过了", () => markTrial(record.code, !isTried), "secondary")
+  );
+  card.append(top, meta, actions);
+  return card;
+}
+
+function render() {
+  if (sourceSummary) {
+    element("feed-status").textContent = "可能可用 " + records.filter(available).length + " 个" + sourceSummary;
+  }
+  featured = records.find(available);
+  element("featured-code").textContent = featured?.code || "—";
+  element("featured-meta").textContent = featured ? details(featured) : "暂无可能可用的邀请码";
+  element("copy-featured").disabled = !featured;
+  element("next-featured").disabled = !featured;
+
+  const search = element("query").value.trim().toLowerCase();
+  const filter = element("filter").value;
+  const matches = records.filter(record => {
+    if (search && ![record.code, record.author, record.source].join(" ").toLowerCase().includes(search)) return false;
+    if (filter === "tried") return tried.has(record.code);
+    if (filter === "available") return available(record);
+    return !tried.has(record.code);
+  });
+  const list = element("list");
+  if (matches.length) {
+    list.replaceChildren(...matches.slice(0, visibleCount).map(createCard));
+  } else {
+    const message = !feeds.size && refreshing ? "正在读取…" :
+      !feeds.size ? "当前无法获取邀请码，稍后可重试。" :
+      filter === "available" && !search ? "暂时没有可能可用的码，可切换到「全部未试」查看。" : "没有符合条件的邀请码。";
+    list.replaceChildren(make("p", message, "empty"));
+  }
+  element("more").hidden = matches.length <= visibleCount;
+}
+
+async function loadFeed(source) {
+  const response = await fetch(source.url, {
+    cache: "no-store",
+    signal: AbortSignal.timeout(9000)
+  });
+  if (!response.ok) throw new Error("HTTP " + response.status);
+  const data = await response.json();
+  if (!Array.isArray(data.codes)) throw new Error("无效的数据格式");
+  return {
+    records: data.codes.map(item => normalize(item, source.name)).filter(Boolean),
+    updated: parseTime(data.lastUpdated)
+  };
+}
+
+async function refresh() {
+  if (refreshing) return;
+  refreshing = true;
+  element("refresh").disabled = true;
+  if (!feeds.size) render();
+
+  const results = await Promise.allSettled(sources.map(loadFeed));
+  const unique = new Map();
+  const rank = {unknown: 0, maybe_available: 1, maybe_used: 2, confirmed_used: 3};
+  let lastUpdated = 0;
+  let succeeded = 0;
+  results.forEach((result, index) => {
+    const key = sources[index].name;
+    if (result.status === "fulfilled") {
+      feeds.set(key, result.value);
+      succeeded++;
+    }
+    const feed = feeds.get(key);
+    if (!feed) return;
+    lastUpdated = Math.max(lastUpdated, feed.updated);
+    for (const record of feed.records) {
+      const previous = unique.get(record.code);
+      if (!previous ||
+          rank[record.status] > rank[previous.status] ||
+          (rank[record.status] === rank[previous.status] && record.time > previous.time)) {
+        unique.set(record.code, record);
+      }
+    }
+  });
+
+  records = [...unique.values()].sort((a, b) => b.time - a.time);
+  const updateText = lastUpdated ? " · 码源更新 " + formatter.format(lastUpdated) + " 北京时间" : "";
+  const pendingText = succeeded === sources.length ? "" : " · " + (sources.length - succeeded) + " 个码源暂不可达";
+  sourceSummary = updateText + pendingText || " · 已刷新";
+  refreshing = false;
+  element("refresh").disabled = false;
+  render();
+}
+
+element("copy-featured").addEventListener("click", () => { if (featured) copyCode(featured.code); });
+element("next-featured").addEventListener("click", () => { if (featured) markTrial(featured.code, true); });
+element("refresh").addEventListener("click", refresh);
+element("query").addEventListener("input", () => { visibleCount = 18; render(); });
+element("filter").addEventListener("change", () => { visibleCount = 18; render(); });
+element("more").addEventListener("click", () => { visibleCount += 18; render(); });
+setInterval(() => { if (element("auto").checked) refresh(); }, 20000);
+refresh();
+</script>
+</body>
+</html>
